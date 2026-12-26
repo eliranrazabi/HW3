@@ -11,7 +11,7 @@ public class Polynomial {
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		coefficients = new double[]{};
+		coefficients = new double[]{0};
 	}
 
 	/*
@@ -63,6 +63,13 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
+		if(n >= coefficients.length){
+			double[] res = new double[n+1];
+			for(int i = 0; i < coefficients.length; i++){
+				res[i] = coefficients[i];
+			}
+			coefficients = res;
+		}
 		coefficients[n] = c;
 	}
 
@@ -72,7 +79,7 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		int len = Math.max(getDegree(), polynomial.getDegree());
+		int len = Math.max(getDegree(), polynomial.getDegree()) + 1;
 		double[] res = new double[len];
 		for(int i = 0; i < len; i++){
 			if(i > getDegree()){

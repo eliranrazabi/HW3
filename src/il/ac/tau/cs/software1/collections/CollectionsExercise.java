@@ -29,7 +29,7 @@ public class CollectionsExercise {
 			}
 		}
 		for(Map.Entry<Character, Map<String, Integer>> entry : count.entrySet()){
-			int max = -1;
+			int max = 0;
 			for(Map.Entry<String, Integer> entry2 : count.get(entry.getKey()).entrySet()){
 				if(entry2.getValue() > max){
 					max = entry2.getValue();
